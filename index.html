@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>賓士保代 2027 年度專案執行計畫與進度總覽</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --placeholder: #94a3b8;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-fg: #334155;
+      --chart-1: #2563eb;
+      --warning: #d97706;
+      --chart-4: #7c3aed;
+      --success: #059669;
+      --error: #dc2626;
+      --chart-2: #0891b2;
+      --chart-5: #db2777;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .period-pill {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .btn-ghost {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--secondary);
+      color: var(--fg);
+      opacity: 1;
+    }
+
+    /* 【待確認】 Block */
+    .pending-section {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pending-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pending-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pending-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--error);
+      flex-shrink: 0;
+    }
+
+    .pending-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .pending-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pending-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pending-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid rgba(220, 38, 38, 0.28);
+    }
+
+    .pending-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pending-item-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--error);
+    }
+
+    .pending-remark-row {
+      font-size: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .pending-empty {
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--content);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Filter Bar */
+    .filter-card {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 340px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 28px 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 12px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--primary);
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      padding: 2px 4px;
+    }
+
+    .status-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .chip-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .reset-link {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .reset-link:hover {
+      color: var(--fg);
+    }
+
+    /* Table */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    thead tr {
+      background: var(--content);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    th {
+      padding: 11px 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tr.plan-row {
+      background: var(--content);
+      font-weight: 600;
+    }
+
+    tr.task-row:hover {
+      background: #f8fafc;
+    }
+
+    td {
+      padding: 10px 10px;
+      vertical-align: middle;
+    }
+
+    .col-name {
+      min-width: 280px;
+    }
+
+    .col-status {
+      min-width: 132px;
+    }
+
+    .col-progress {
+      min-width: 66px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-range {
+      min-width: 86px;
+      text-align: center;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+    }
+
+    .col-month {
+      min-width: 44px;
+      padding: 8px 2px;
+      text-align: center;
+      border-left: 1px solid var(--border-soft);
+    }
+
+    .drag-handle {
+      color: var(--placeholder);
+      cursor: grab;
+      user-select: none;
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 3px 2px 0;
+      flex-shrink: 0;
+      letter-spacing: -1px;
+    }
+
+    .drag-handle:hover {
+      color: var(--fg);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+    }
+
+    tr.task-row.is-dragging {
+      opacity: 0.45;
+    }
+
+    tr.drop-before td {
+      box-shadow: inset 0 2px 0 0 var(--primary);
+    }
+
+    tr.drop-after td {
+      box-shadow: inset 0 -2px 0 0 var(--primary);
+    }
+
+    .task-edit-trigger {
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      color: var(--fg);
+      font-size: 12px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .task-edit-trigger:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .plan-name-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toggle-plan-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .toggle-plan-btn:hover .plan-title-text {
+      text-decoration: underline;
+    }
+
+    .caret-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .add-task-btn {
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .add-task-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .task-name-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding-left: 26px;
+    }
+
+    .sub-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-select {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gantt-bar {
+      width: 100%;
+    }
+
+    .gantt-bar.is-plan {
+      height: 15px;
+      opacity: 0.92;
+    }
+
+    .gantt-bar.is-task {
+      height: 11px;
+      opacity: 0.72;
+    }
+
+    .gantt-round-l { border-top-left-radius: 5px; border-bottom-left-radius: 5px; }
+    .gantt-round-r { border-top-right-radius: 5px; border-bottom-right-radius: 5px; }
+
+    .empty-state {
+      padding: 44px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Dialogs */
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--fg);
+      padding: 0;
+      width: min(92vw, 500px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    dialog.dialog-sm {
+      width: min(92vw, 400px);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-form {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .dialog-head h2, .dialog-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dialog-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .field-label {
+      font-weight: 600;
+      color: var(--secondary-fg);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      font-size: 13px;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.2);
+      border-color: var(--primary);
+    }
+
+    .blocked-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(220, 38, 38, 0.06);
+      border: 1px solid rgba(220, 38, 38, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .target-summary {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      font-size: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--fg);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top Header -->
+    <header class="card header-card">
+      <div class="header-meta">
+        <span class="period-pill">2027/01 – 2027/12</span>
+        <h1>賓士保代 2027 年度專案執行計畫與進度總覽</h1>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnToggleAll" type="button" class="btn btn-secondary hidden">全部收合</button>
+        <button id="btnAddPlan" type="button" class="btn btn-primary">+ 新增主計畫</button>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- 【待確認】 Block -->
+    <section id="pendingConfirmSection" class="card pending-section">
+      <div class="pending-header">
+        <div class="pending-title-wrap">
+          <span class="pending-icon">!</span>
+          <div>
+            <h2 class="pending-title">待確認事項</h2>
+            <p class="pending-desc">狀態選為「待確認」的計畫／細項與備註將自動彙整於此處，方便與客戶對焦</p>
+          </div>
+        </div>
+        <span id="pendingConfirmCount" class="count-badge">0 項待確認</span>
+      </div>
+
+      <div id="pendingConfirmList" class="pending-list"></div>
+    </section>
+
+    <!-- Filter & Legend Bar -->
+    <section class="card filter-card">
+      <div class="filter-top">
+        <div class="search-box">
+          <input id="searchInput" type="text" class="search-input" placeholder="搜尋計畫、細項名稱或備註..." />
+          <button id="btnClearSearch" type="button" class="clear-search-btn hidden">✕</button>
+        </div>
+        <div id="statusFilters" class="status-chips"></div>
+      </div>
+
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span style="font-weight: 600; color: var(--fg);">時程圖例：</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--chart-1);"></span>要保人資料串接</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--warning);"></span>排程交叉比對警訊</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--chart-4);"></span>簽名簡訊雙向 Log</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: var(--success);"></span>多保司報價單</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Roadmap Table -->
+    <section class="card table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-name">計畫 / 細項名稱</th>
+              <th class="col-status">目前狀態</th>
+              <th class="col-progress">進度</th>
+              <th class="col-range">起訖期間</th>
+              <th class="col-month">01月</th>
+              <th class="col-month">02月</th>
+              <th class="col-month">03月</th>
+              <th class="col-month">04月</th>
+              <th class="col-month">05月</th>
+              <th class="col-month">06月</th>
+              <th class="col-month">07月</th>
+              <th class="col-month">08月</th>
+              <th class="col-month">09月</th>
+              <th class="col-month">10月</th>
+              <th class="col-month">11月</th>
+              <th class="col-month">12月</th>
+            </tr>
+          </thead>
+          <tbody id="roadmapBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        找不到符合篩選條件的計畫或細項，請調整搜尋關鍵字或篩選狀態。
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Sub-item Add / Edit Dialog -->
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="taskDialogTitle">新增計畫細項</h2>
+        <button id="btnCloseTaskDialog" type="button" class="dialog-close">✕</button>
+      </div>
+
+      <input type="hidden" id="fieldTaskId" />
+
+      <div class="field-group">
+        <label class="field-label" for="fieldPlanId">所屬主計畫</label>
+        <select id="fieldPlanId" class="field-select"></select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fieldTitle">細項名稱 <span style="color: var(--error);">*</span></label>
+        <input id="fieldTitle" type="text" required class="field-input" placeholder="例如：1.4 異常資料補傳機制測試" />
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label class="field-label" for="fieldStatus">目前狀態</label>
+          <select id="fieldStatus" class="field-select"></select>
+        </div>
+        <div class="field-group">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="field-label" for="fieldProgress">完成進度</label>
+            <span id="fieldProgressReadout" style="font-family: monospace; font-weight: 700;">0%</span>
+          </div>
+          <input id="fieldProgress" type="range" min="0" max="100" step="5" value="0" style="width: 100%; margin-top: 8px; accent-color: var(--primary);" />
+        </div>
+      </div>
+
+      <div id="taskBlockedNoteWrap" class="blocked-box hidden">
+        <label class="field-label" style="color: var(--error);" for="fieldBlockedNote">待確認備註（將顯示於上方【待確認】區塊）</label>
+        <textarea id="fieldBlockedNote" rows="2" class="field-textarea" style="background: var(--card);" placeholder="請輸入需與客戶或保司確認的事項..."></textarea>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label class="field-label" for="fieldStartMonth">起始月份</label>
+          <select id="fieldStartMonth" class="field-select"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fieldEndMonth">結束月份</label>
+          <select id="fieldEndMonth" class="field-select"></select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fieldNote">交付重點 / 一般備註</label>
+        <textarea id="fieldNote" rows="2" class="field-textarea" placeholder="例如：產出欄位對照表、交付測試報告..."></textarea>
+      </div>
+
+      <div class="dialog-foot" style="justify-content: space-between;">
+        <button id="btnDeleteTaskInModal" type="button" class="btn btn-ghost hidden" style="color: var(--error); padding: 6px 10px;">刪除此細項</button>
+        <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+          <button id="btnCancelTask" type="button" class="btn btn-secondary">取消</button>
+          <button type="submit" class="btn btn-primary">儲存細項</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Quick Pending-Confirmation Note Dialog -->
+  <dialog id="blockedDialog" class="dialog-sm">
+    <form id="blockedForm" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2>🔴 填寫「待確認」備註</h2>
+        <button id="btnCloseBlockedDialog" type="button" class="dialog-close">✕</button>
+      </div>
+
+      <div class="target-summary">
+        <div style="color: var(--muted); margin-bottom: 2px;">設定項目</div>
+        <div id="blockedTargetLabel" style="font-weight: 700; color: var(--fg);"></div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="blockedNoteInput">
+          待確認原因 / 備註 <span style="font-weight: 400; color: var(--muted);">（將顯示於上方【待確認】區塊）</span>
+        </label>
+        <textarea id="blockedNoteInput" rows="3" class="field-textarea" placeholder="例如：待客戶確認要保人欄位格式、待華南提供測試環境..."></textarea>
+      </div>
+
+      <div class="dialog-foot">
+        <button id="btnCancelBlocked" type="button" class="btn btn-secondary">取消</button>
+        <button type="submit" class="btn btn-danger">儲存至待確認區塊</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Plan Add / Edit Dialog -->
+  <dialog id="planDialog" class="dialog-sm">
+    <form id="planForm" method="dialog" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="planDialogTitle">新增主計畫</h2>
+        <button id="btnClosePlanDialog" type="button" class="dialog-close">✕</button>
+      </div>
+
+      <input type="hidden" id="fieldEditPlanId" />
+
+      <div class="field-group">
+        <label class="field-label" for="fieldPlanTitle">主計畫名稱 <span style="color: var(--error);">*</span></label>
+        <input id="fieldPlanTitle" type="text" required class="field-input" placeholder="例如：客戶端報表匯出模組" />
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label class="field-label" for="fieldPlanStart">起始月份</label>
+          <select id="fieldPlanStart" class="field-select"></select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="fieldPlanEnd">結束月份</label>
+          <select id="fieldPlanEnd" class="field-select"></select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="fieldPlanNote">主目標 / 交付摘要</label>
+        <input id="fieldPlanNote" type="text" class="field-input" placeholder="例如：完成全案自動化整合與上線" />
+      </div>
+
+      <div class="dialog-foot">
+        <button id="btnCancelPlan" type="button" class="btn btn-secondary">取消</button>
+        <button type="submit" class="btn btn-primary">儲存主計畫</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm Reset / Delete Dialog -->
+  <dialog id="confirmDialog" class="dialog-sm">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <h3 id="confirmTitle">確認操作</h3>
+      </div>
+      <p id="confirmMessage" style="margin: 0; font-size: 13px; color: var(--muted);"></p>
+      <div class="dialog-foot" style="border-top: none; padding-top: 4px;">
+        <button id="btnConfirmCancel" type="button" class="btn btn-secondary">取消</button>
+        <button id="btnConfirmOk" type="button" class="btn btn-danger">確認</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sa_roadmap_2027_standalone_v2';
+      const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+      const STATUS_META = {
+        pending: { label: '尚未開始', icon: '⚪', color: '#64748b', bg: 'rgba(100, 116, 139, 0.12)', border: 'rgba(100, 116, 139, 0.30)' },
+        spec:    { label: '規格確認中', icon: '🔵', color: '#2563eb', bg: 'rgba(37, 99, 235, 0.12)',  border: 'rgba(37, 99, 235, 0.32)' },
+        dev:     { label: '開發實作中', icon: '🟡', color: '#d97706', bg: 'rgba(217, 119, 6, 0.12)',  border: 'rgba(217, 119, 6, 0.32)' },
+        uat:     { label: '測試驗收中', icon: '🟣', color: '#7c3aed', bg: 'rgba(124, 58, 237, 0.12)', border: 'rgba(124, 58, 237, 0.32)' },
+        blocked: { label: '待確認',     icon: '🔴', color: '#dc2626', bg: 'rgba(220, 38, 38, 0.12)',  border: 'rgba(220, 38, 38, 0.35)' },
+        done:    { label: '已完成上線', icon: '🟢', color: '#059669', bg: 'rgba(5, 150, 105, 0.12)',  border: 'rgba(5, 150, 105, 0.32)' }
+      };
+
+      const PLAN_COLORS = ['var(--chart-1)', 'var(--warning)', 'var(--chart-4)', 'var(--success)', 'var(--chart-2)', 'var(--chart-5)'];
+
+      function getDefaultData() {
+        return {
+          plans: [
+            {
+              id: 'p1',
+              code: '1',
+              title: '要保人資料串接',
+              status: 'pending',
+              progress: 0,
+              startMonth: 1,
+              endMonth: 5,
+              color: 'var(--chart-1)',
+              note: '',
+              blockedNote: '',
+              expanded: false,
+              tasks: []
+            },
+            {
+              id: 'p2',
+              code: '2',
+              title: '定期排程交叉比對客戶資訊警訊',
+              status: 'pending',
+              progress: 0,
+              startMonth: 5,
+              endMonth: 6,
+              color: 'var(--warning)',
+              note: '',
+              blockedNote: '',
+              expanded: false,
+              tasks: []
+            },
+            {
+              id: 'p3',
+              code: '3',
+              title: '要保人簽名簡訊雙向 Log 紀錄',
+              status: 'pending',
+              progress: 0,
+              startMonth: 6,
+              endMonth: 9,
+              color: 'var(--chart-4)',
+              note: '',
+              blockedNote: '',
+              expanded: false,
+              tasks: []
+            },
+            {
+              id: 'p4',
+              code: '4',
+              title: '多保險公司報價單（華南、泰安、國泰）',
+              status: 'pending',
+              progress: 0,
+              startMonth: 1,
+              endMonth: 9,
+              color: 'var(--success)',
+              note: '',
+              blockedNote: '',
+              expanded: false,
+              tasks: []
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return getDefaultData();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.plans)) return getDefaultData();
+          return parsed;
+        } catch {
+          return getDefaultData();
+        }
+      }
+
+      let state = loadState();
+      let statusFilter = 'all';
+      let searchQuery = '';
+      let pendingConfirmAction = null;
+      let pendingBlockedContext = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      }
+
+      function computePlanSummary(plan) {
+        const tasks = plan.tasks || [];
+        if (tasks.length === 0) {
+          return {
+            progress: Number(plan.progress || 0),
+            status: plan.status || 'pending'
+          };
+        }
+        const totalProg = tasks.reduce((sum, t) => sum + Number(t.progress || 0), 0);
+        const progress = Math.round(totalProg / tasks.length);
+
+        const statuses = tasks.map(t => t.status);
+        let status = 'pending';
+        if (statuses.every(s => s === 'done')) status = 'done';
+        else if (statuses.includes('blocked')) status = 'blocked';
+        else if (statuses.includes('uat')) status = 'uat';
+        else if (statuses.includes('dev')) status = 'dev';
+        else if (statuses.includes('spec')) status = 'spec';
+        else if (statuses.some(s => s === 'done')) status = 'dev';
+
+        return { progress, status };
+      }
+
+      function formatMonth(m) {
+        return String(m).padStart(2, '0') + '月';
+      }
+
+      function formatRange(start, end) {
+        if (start === end) return `2027/${String(start).padStart(2, '0')}`;
+        return `${String(start).padStart(2, '0')}～${String(end).padStart(2, '0')}月`;
+      }
+
+      function renderStatusBadge(statusKey) {
+        const meta = STATUS_META[statusKey] || STATUS_META.pending;
+        return `
+          <span class="status-badge" style="background: ${meta.bg}; color: ${meta.color}; border: 1px solid ${meta.border};">
+            <span>${meta.icon}</span>
+            <span>${escapeHtml(meta.label)}</span>
+          </span>
+        `;
+      }
+
+      function renderStatusSelect(planId, taskId, currentStatus) {
+        const meta = STATUS_META[currentStatus] || STATUS_META.pending;
+        const options = Object.entries(STATUS_META).map(([key, m]) =>
+          `<option value="${key}" ${key === currentStatus ? 'selected' : ''}>${m.icon} ${m.label}</option>`
+        ).join('');
+        return `
+          <select data-action="quick-status" data-plan-id="${escapeHtml(planId)}" data-task-id="${escapeHtml(taskId || '')}"
+                  class="status-select"
+                  style="background: ${meta.bg}; color: ${meta.color}; border: 1px solid ${meta.border};">
+            ${options}
+          </select>
+        `;
+      }
+
+      function renderGanttCells(startMonth, endMonth, color, isPlan) {
+        return MONTHS.map(m => {
+          const inRange = m >= startMonth && m <= endMonth;
+          if (!inRange) {
+            return `<td class="col-month"></td>`;
+          }
+          const roundL = m === startMonth ? 'gantt-round-l' : '';
+          const roundR = m === endMonth ? 'gantt-round-r' : '';
+          const typeClass = isPlan ? 'is-plan' : 'is-task';
+          return `
+            <td class="col-month" title="${formatMonth(startMonth)} ～ ${formatMonth(endMonth)}">
+              <div class="gantt-bar ${typeClass} ${roundL} ${roundR}" style="background: ${color};"></div>
+            </td>
+          `;
+        }).join('');
+      }
+
+      function renderPendingConfirmSection() {
+        const section = document.getElementById('pendingConfirmSection');
+        const countBadge = document.getElementById('pendingConfirmCount');
+        const listEl = document.getElementById('pendingConfirmList');
+
+        const blockedItems = [];
+        state.plans.forEach((plan, pIdx) => {
+          const planCode = plan.code || String(pIdx + 1);
+          const tasks = plan.tasks || [];
+          if (tasks.length === 0) {
+            if (plan.status === 'blocked') {
+              blockedItems.push({ plan, task: null, subCode: planCode });
+            }
+          } else {
+            tasks.forEach((task, tIdx) => {
+              if (task.status === 'blocked') {
+                blockedItems.push({ plan, task, subCode: `${planCode}.${tIdx + 1}` });
+              }
+            });
+          }
+        });
+
+        countBadge.textContent = `${blockedItems.length} 項待確認`;
+
+        if (blockedItems.length === 0) {
+          section.style.borderColor = 'var(--border)';
+          countBadge.style.background = 'rgba(5, 150, 105, 0.12)';
+          countBadge.style.color = 'var(--success)';
+          listEl.innerHTML = `
+            <div class="pending-empty">
+              目前皆正常推進中，無待確認事項。
+            </div>
+          `;
+          return;
+        }
+
+        section.style.borderColor = 'rgba(220, 38, 38, 0.45)';
+        countBadge.style.background = 'rgba(220, 38, 38, 0.12)';
+        countBadge.style.color = 'var(--error)';
+
+        listEl.innerHTML = blockedItems.map(({ plan, task, subCode }) => {
+          const target = task || plan;
+          const remark = (target.blockedNote || target.note || '').trim();
+          const titleHtml = task
+            ? `<span style="color: var(--muted);">${escapeHtml(plan.title)}</span>
+               <span style="color: var(--muted);">/</span>
+               <span style="font-weight: 700; color: var(--fg);">${escapeHtml(task.title)}</span>`
+            : `<span style="font-weight: 700; color: var(--fg);">${escapeHtml(plan.title)}</span>`;
+
+          return `
+            <div class="pending-item">
+              <div class="pending-item-info">
+                <div class="pending-item-title-row">
+                  <span class="code-tag">${escapeHtml(subCode)}</span>
+                  ${titleHtml}
+                  <span style="color: var(--muted); font-family: monospace;">(${formatRange(target.startMonth, target.endMonth)})</span>
+                </div>
+                <div class="pending-remark-row">
+                  <span style="font-weight: 700; color: var(--error); flex-shrink: 0;">備註：</span>
+                  <span style="${remark ? 'color: var(--fg);' : 'color: var(--muted); font-style: italic;'}">
+                    ${remark ? escapeHtml(remark) : '尚未填寫待確認備註'}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <button type="button" data-action="edit-blocked-note" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task ? task.id : '')}"
+                        class="btn btn-secondary btn-sm">
+                  編輯備註
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderFilterChips() {
+        const trackableItems = state.plans.flatMap(p => (p.tasks && p.tasks.length > 0) ? p.tasks : [p]);
+        const counts = { all: trackableItems.length };
+        Object.keys(STATUS_META).forEach(k => {
+          counts[k] = trackableItems.filter(item => (item.status || 'pending') === k).length;
+        });
+
+        const container = document.getElementById('statusFilters');
+        const chips = [
+          { key: 'all', label: `全部 (${counts.all})` },
+          ...Object.entries(STATUS_META).map(([k, m]) => ({
+            key: k,
+            label: `${m.icon} ${m.label} (${counts[k]})`
+          }))
+        ];
+
+        container.innerHTML = chips.map(chip => `
+          <button type="button" data-filter="${chip.key}" class="chip-btn ${statusFilter === chip.key ? 'active' : ''}">
+            ${escapeHtml(chip.label)}
+          </button>
+        `).join('');
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('roadmapBody');
+        const emptyState = document.getElementById('emptyState');
+        const q = searchQuery.trim().toLowerCase();
+
+        let rowsHtml = '';
+        let visiblePlanCount = 0;
+
+        state.plans.forEach((plan, pIdx) => {
+          const summary = computePlanSummary(plan);
+          const tasks = plan.tasks || [];
+
+          const planTextMatches =
+            plan.title.toLowerCase().includes(q) ||
+            (plan.note || '').toLowerCase().includes(q) ||
+            (plan.blockedNote || '').toLowerCase().includes(q);
+
+          const filteredTasks = tasks.filter(t => {
+            const statusOk = statusFilter === 'all' || t.status === statusFilter;
+            const queryOk = !q || planTextMatches ||
+              t.title.toLowerCase().includes(q) ||
+              (t.note || '').toLowerCase().includes(q) ||
+              (t.blockedNote || '').toLowerCase().includes(q);
+            return statusOk && queryOk;
+          });
+
+          const planStatusMatches = statusFilter === 'all' || summary.status === statusFilter || filteredTasks.length > 0;
+          const showPlan = (!q && statusFilter === 'all') || filteredTasks.length > 0 || (planTextMatches && planStatusMatches);
+
+          if (!showPlan) return;
+          visiblePlanCount++;
+
+          const hasTasks = tasks.length > 0;
+          const isExpanded = hasTasks && ((q || statusFilter !== 'all') ? true : plan.expanded);
+          const caret = isExpanded ? '▾' : '▸';
+          const planCode = plan.code || String(pIdx + 1);
+          const planColor = plan.color || PLAN_COLORS[pIdx % PLAN_COLORS.length];
+
+          const statusCellHtml = hasTasks
+            ? renderStatusBadge(summary.status)
+            : renderStatusSelect(plan.id, '', summary.status);
+
+          rowsHtml += `
+            <tr class="plan-row" data-plan-id="${escapeHtml(plan.id)}">
+              <td class="col-name">
+                <div class="plan-name-cell">
+                  <button type="button" data-action="toggle-plan" data-plan-id="${escapeHtml(plan.id)}" class="toggle-plan-btn">
+                    ${hasTasks ? `<span class="caret-box">${caret}</span>` : ''}
+                    <span class="plan-title-text">${escapeHtml(planCode)}. ${escapeHtml(plan.title)}</span>
+                    ${hasTasks ? `<span style="font-size: 12px; color: var(--muted); font-weight: 400; flex-shrink: 0;">(${tasks.length}項)</span>` : ''}
+                  </button>
+                  <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                    <button type="button" data-action="edit-plan" data-plan-id="${escapeHtml(plan.id)}" class="btn-ghost" title="編輯主計畫">✎</button>
+                    <button type="button" data-action="add-task" data-plan-id="${escapeHtml(plan.id)}" class="add-task-btn">
+                      + 新增細項
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="col-status">${statusCellHtml}</td>
+              <td class="col-progress">${summary.progress}%</td>
+              <td class="col-range">${formatRange(plan.startMonth, plan.endMonth)}</td>
+              ${renderGanttCells(plan.startMonth, plan.endMonth, planColor, true)}
+            </tr>
+          `;
+
+          if (isExpanded && filteredTasks.length > 0) {
+            filteredTasks.forEach((task, tIdx) => {
+              const subCode = `${planCode}.${tIdx + 1}`;
+              rowsHtml += `
+                <tr class="task-row" draggable="true" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}">
+                  <td class="col-name">
+                    <div class="task-name-wrap">
+                      <span class="drag-handle" title="按住拖拉調整細項順序">⋮⋮</span>
+                      <span class="sub-code">${escapeHtml(subCode)}</span>
+                      <button type="button" data-action="edit-task" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}"
+                              class="task-edit-trigger" title="點擊編輯或刪除此細項">
+                        ${escapeHtml(task.title)}
+                      </button>
+                    </div>
+                  </td>
+                  <td class="col-status">${renderStatusSelect(plan.id, task.id, task.status)}</td>
+                  <td class="col-progress" style="color: var(--muted);">${Number(task.progress || 0)}%</td>
+                  <td class="col-range">${formatRange(task.startMonth, task.endMonth)}</td>
+                  ${renderGanttCells(task.startMonth, task.endMonth, planColor, false)}
+                </tr>
+              `;
+            });
+          }
+        });
+
+        tbody.innerHTML = rowsHtml;
+        emptyState.classList.toggle('hidden', visiblePlanCount > 0);
+        const plansWithTasks = state.plans.filter(p => (p.tasks || []).length > 0);
+        const btnToggleAll = document.getElementById('btnToggleAll');
+        btnToggleAll.classList.toggle('hidden', plansWithTasks.length === 0);
+        if (plansWithTasks.length > 0) {
+          const allExpanded = plansWithTasks.every(p => p.expanded);
+          btnToggleAll.textContent = allExpanded ? '全部收合' : '全部展開';
+        }
+      }
+
+      function renderAll() {
+        renderPendingConfirmSection();
+        renderFilterChips();
+        renderTable();
+      }
+
+      // Populate Dialog Selects
+      function populateMonthSelect(selectEl) {
+        selectEl.innerHTML = MONTHS.map(m =>
+          `<option value="${m}">2027年 ${String(m).padStart(2, '0')}月</option>`
+        ).join('');
+      }
+
+      populateMonthSelect(document.getElementById('fieldStartMonth'));
+      populateMonthSelect(document.getElementById('fieldEndMonth'));
+      populateMonthSelect(document.getElementById('fieldPlanStart'));
+      populateMonthSelect(document.getElementById('fieldPlanEnd'));
+
+      document.getElementById('fieldStatus').innerHTML = Object.entries(STATUS_META)
+        .map(([k, m]) => `<option value="${k}">${m.icon} ${m.label}</option>`)
+        .join('');
+
+      function populatePlanDropdown(selectedPlanId) {
+        document.getElementById('fieldPlanId').innerHTML = state.plans.map((p, idx) =>
+          `<option value="${escapeHtml(p.id)}" ${p.id === selectedPlanId ? 'selected' : ''}>${escapeHtml(p.code || idx + 1)}. ${escapeHtml(p.title)}</option>`
+        ).join('');
+      }
+
+      // Task Dialog Helpers
+      const taskDialog = document.getElementById('taskDialog');
+      const fieldProgress = document.getElementById('fieldProgress');
+      const fieldProgressReadout = document.getElementById('fieldProgressReadout');
+      const fieldStatus = document.getElementById('fieldStatus');
+      const taskBlockedNoteWrap = document.getElementById('taskBlockedNoteWrap');
+      const fieldBlockedNote = document.getElementById('fieldBlockedNote');
+      const btnDeleteTaskInModal = document.getElementById('btnDeleteTaskInModal');
+      let editingTaskContext = null;
+
+      function syncTaskDialogBlockedVisibility() {
+        taskBlockedNoteWrap.classList.toggle('hidden', fieldStatus.value !== 'blocked');
+      }
+
+      fieldProgress.addEventListener('input', () => {
+        fieldProgressReadout.textContent = `${fieldProgress.value}%`;
+      });
+
+      fieldStatus.addEventListener('change', () => {
+        if (fieldStatus.value === 'done') {
+          fieldProgress.value = 100;
+          fieldProgressReadout.textContent = '100%';
+        } else if (fieldStatus.value === 'pending') {
+          fieldProgress.value = 0;
+          fieldProgressReadout.textContent = '0%';
+        }
+        syncTaskDialogBlockedVisibility();
+        if (fieldStatus.value === 'blocked') {
+          setTimeout(() => fieldBlockedNote.focus(), 40);
+        }
+      });
+
+      function openAddTaskDialog(planId) {
+        const plan = state.plans.find(p => p.id === planId) || state.plans[0];
+        editingTaskContext = null;
+        btnDeleteTaskInModal.classList.add('hidden');
+        document.getElementById('taskDialogTitle').textContent = '新增計畫細項';
+        document.getElementById('fieldTaskId').value = '';
+        populatePlanDropdown(plan.id);
+        document.getElementById('fieldTitle').value = '';
+        fieldStatus.value = 'pending';
+        fieldProgress.value = 0;
+        fieldProgressReadout.textContent = '0%';
+        document.getElementById('fieldStartMonth').value = String(plan.startMonth);
+        document.getElementById('fieldEndMonth').value = String(plan.endMonth);
+        document.getElementById('fieldNote').value = '';
+        fieldBlockedNote.value = '';
+        syncTaskDialogBlockedVisibility();
+        taskDialog.showModal();
+      }
+
+      function openEditTaskDialog(planId, taskId) {
+        const plan = state.plans.find(p => p.id === planId);
+        const task = plan?.tasks.find(t => t.id === taskId);
+        if (!plan || !task) return;
+        editingTaskContext = { planId, taskId };
+        btnDeleteTaskInModal.classList.remove('hidden');
+        document.getElementById('taskDialogTitle').textContent = '編輯計畫細項';
+        document.getElementById('fieldTaskId').value = task.id;
+        populatePlanDropdown(plan.id);
+        document.getElementById('fieldTitle').value = task.title;
+        fieldStatus.value = task.status;
+        fieldProgress.value = Number(task.progress || 0);
+        fieldProgressReadout.textContent = `${task.progress || 0}%`;
+        document.getElementById('fieldStartMonth').value = String(task.startMonth);
+        document.getElementById('fieldEndMonth').value = String(task.endMonth);
+        document.getElementById('fieldNote').value = task.note || '';
+        fieldBlockedNote.value = task.blockedNote || '';
+        syncTaskDialogBlockedVisibility();
+        taskDialog.showModal();
+      }
+
+      document.getElementById('taskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const taskId = document.getElementById('fieldTaskId').value;
+        const targetPlanId = document.getElementById('fieldPlanId').value;
+        const title = document.getElementById('fieldTitle').value.trim();
+        if (!title) return;
+
+        let startMonth = Number(document.getElementById('fieldStartMonth').value);
+        let endMonth = Number(document.getElementById('fieldEndMonth').value);
+        if (endMonth < startMonth) endMonth = startMonth;
+
+        const payload = {
+          id: taskId || `t-${Date.now()}`,
+          title,
+          status: fieldStatus.value,
+          progress: Number(fieldProgress.value),
+          startMonth,
+          endMonth,
+          note: document.getElementById('fieldNote').value.trim(),
+          blockedNote: fieldStatus.value === 'blocked' ? fieldBlockedNote.value.trim() : ''
+        };
+
+        if (taskId) {
+          state.plans.forEach(p => {
+            p.tasks = (p.tasks || []).filter(t => t.id !== taskId);
+          });
+        }
+        const targetPlan = state.plans.find(p => p.id === targetPlanId);
+        if (targetPlan) {
+          targetPlan.tasks.push(payload);
+          targetPlan.expanded = true;
+          if (payload.startMonth < targetPlan.startMonth) targetPlan.startMonth = payload.startMonth;
+          if (payload.endMonth > targetPlan.endMonth) targetPlan.endMonth = payload.endMonth;
+        }
+
+        saveState();
+        renderAll();
+        taskDialog.close();
+        showToast(taskId ? '已更新細項內容' : '已新增細項至計畫表');
+      });
+
+      document.getElementById('btnCloseTaskDialog').addEventListener('click', () => taskDialog.close());
+      document.getElementById('btnCancelTask').addEventListener('click', () => taskDialog.close());
+      btnDeleteTaskInModal.addEventListener('click', () => {
+        if (!editingTaskContext) return;
+        const plan = state.plans.find(p => p.id === editingTaskContext.planId);
+        const task = plan?.tasks.find(t => t.id === editingTaskContext.taskId);
+        if (!task) return;
+        taskDialog.close();
+        openConfirm('刪除細項', `確定要刪除「${task.title}」嗎？此操作無法復原。`, () => {
+          plan.tasks = plan.tasks.filter(t => t.id !== task.id);
+          saveState();
+          renderAll();
+          showToast('已刪除細項');
+        });
+      });
+
+      // Blocked Note Dialog
+      const blockedDialog = document.getElementById('blockedDialog');
+      const blockedNoteInput = document.getElementById('blockedNoteInput');
+
+      function openBlockedNoteDialog(planId, taskId, previousStatus) {
+        const plan = state.plans.find(p => p.id === planId);
+        if (!plan) return;
+        const task = taskId ? (plan.tasks || []).find(t => t.id === taskId) : null;
+        if (taskId && !task) return;
+
+        pendingBlockedContext = { planId, taskId: taskId || '', previousStatus };
+        document.getElementById('blockedTargetLabel').textContent = task
+          ? `${plan.title} — ${task.title}`
+          : plan.title;
+        blockedNoteInput.value = (task ? task.blockedNote : plan.blockedNote) || '';
+        blockedDialog.showModal();
+        setTimeout(() => blockedNoteInput.focus(), 50);
+      }
+
+      function cancelBlockedDialog() {
+        if (pendingBlockedContext && pendingBlockedContext.previousStatus) {
+          const plan = state.plans.find(p => p.id === pendingBlockedContext.planId);
+          const task = pendingBlockedContext.taskId
+            ? plan?.tasks.find(t => t.id === pendingBlockedContext.taskId)
+            : null;
+          if (task) task.status = pendingBlockedContext.previousStatus;
+          else if (plan) plan.status = pendingBlockedContext.previousStatus;
+          renderTable();
+        }
+        pendingBlockedContext = null;
+        blockedDialog.close();
+      }
+
+      document.getElementById('blockedForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!pendingBlockedContext) {
+          blockedDialog.close();
+          return;
+        }
+        const plan = state.plans.find(p => p.id === pendingBlockedContext.planId);
+        const task = pendingBlockedContext.taskId
+          ? plan?.tasks.find(t => t.id === pendingBlockedContext.taskId)
+          : null;
+        const target = task || plan;
+        if (target) {
+          target.status = 'blocked';
+          if (target.progress === 0 || target.progress === 100) target.progress = 20;
+          target.blockedNote = blockedNoteInput.value.trim();
+          saveState();
+          renderAll();
+          showToast('已更新「待確認」項目與備註');
+        }
+        pendingBlockedContext = null;
+        blockedDialog.close();
+      });
+
+      document.getElementById('btnCloseBlockedDialog').addEventListener('click', cancelBlockedDialog);
+      document.getElementById('btnCancelBlocked').addEventListener('click', cancelBlockedDialog);
+      blockedDialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        cancelBlockedDialog();
+      });
+
+      // Plan Dialog Helpers
+      const planDialog = document.getElementById('planDialog');
+
+      function openAddPlanDialog() {
+        document.getElementById('planDialogTitle').textContent = '新增主計畫';
+        document.getElementById('fieldEditPlanId').value = '';
+        document.getElementById('fieldPlanTitle').value = '';
+        document.getElementById('fieldPlanStart').value = '1';
+        document.getElementById('fieldPlanEnd').value = '12';
+        document.getElementById('fieldPlanNote').value = '';
+        planDialog.showModal();
+      }
+
+      function openEditPlanDialog(planId) {
+        const plan = state.plans.find(p => p.id === planId);
+        if (!plan) return;
+        document.getElementById('planDialogTitle').textContent = '編輯主計畫';
+        document.getElementById('fieldEditPlanId').value = plan.id;
+        document.getElementById('fieldPlanTitle').value = plan.title;
+        document.getElementById('fieldPlanStart').value = String(plan.startMonth);
+        document.getElementById('fieldPlanEnd').value = String(plan.endMonth);
+        document.getElementById('fieldPlanNote').value = plan.note || '';
+        planDialog.showModal();
+      }
+
+      document.getElementById('planForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('fieldEditPlanId').value;
+        const title = document.getElementById('fieldPlanTitle').value.trim();
+        if (!title) return;
+        let startMonth = Number(document.getElementById('fieldPlanStart').value);
+        let endMonth = Number(document.getElementById('fieldPlanEnd').value);
+        if (endMonth < startMonth) endMonth = startMonth;
+        const note = document.getElementById('fieldPlanNote').value.trim();
+
+        if (editId) {
+          const plan = state.plans.find(p => p.id === editId);
+          if (plan) {
+            plan.title = title;
+            plan.startMonth = startMonth;
+            plan.endMonth = endMonth;
+            plan.note = note;
+          }
+          showToast('已更新主計畫資訊');
+        } else {
+          const nextNum = state.plans.length + 1;
+          state.plans.push({
+            id: `p-${Date.now()}`,
+            code: String(nextNum),
+            title,
+            status: 'pending',
+            progress: 0,
+            startMonth,
+            endMonth,
+            color: PLAN_COLORS[(nextNum - 1) % PLAN_COLORS.length],
+            note,
+            blockedNote: '',
+            expanded: false,
+            tasks: []
+          });
+          showToast('已新增主計畫');
+        }
+
+        saveState();
+        renderAll();
+        planDialog.close();
+      });
+
+      document.getElementById('btnClosePlanDialog').addEventListener('click', () => planDialog.close());
+      document.getElementById('btnCancelPlan').addEventListener('click', () => planDialog.close());
+
+      // Confirm Dialog
+      const confirmDialog = document.getElementById('confirmDialog');
+      function openConfirm(title, msg, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = msg;
+        pendingConfirmAction = onConfirm;
+        confirmDialog.showModal();
+      }
+      document.getElementById('btnConfirmCancel').addEventListener('click', () => {
+        pendingConfirmAction = null;
+        confirmDialog.close();
+      });
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        pendingConfirmAction = null;
+        confirmDialog.close();
+      });
+
+      // Delegated events on 【待確認】 block
+      document.getElementById('pendingConfirmList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="edit-blocked-note"]');
+        if (!btn) return;
+        openBlockedNoteDialog(btn.dataset.planId, btn.dataset.taskId, null);
+      });
+
+      // Delegated Table Events
+      document.getElementById('roadmapBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const planId = btn.dataset.planId;
+        const taskId = btn.dataset.taskId;
+
+        if (action === 'toggle-plan') {
+          const plan = state.plans.find(p => p.id === planId);
+          if (plan && (plan.tasks || []).length > 0) {
+            plan.expanded = !plan.expanded;
+            saveState();
+            renderTable();
+          }
+        } else if (action === 'add-task') {
+          openAddTaskDialog(planId);
+        } else if (action === 'edit-task') {
+          openEditTaskDialog(planId, taskId);
+        } else if (action === 'edit-plan') {
+          openEditPlanDialog(planId);
+        } else if (action === 'delete-task') {
+          const plan = state.plans.find(p => p.id === planId);
+          const task = plan?.tasks.find(t => t.id === taskId);
+          if (!task) return;
+          openConfirm('刪除細項', `確定要刪除「${task.title}」嗎？此操作無法復原。`, () => {
+            plan.tasks = plan.tasks.filter(t => t.id !== taskId);
+            saveState();
+            renderAll();
+            showToast('已刪除細項');
+          });
+        }
+      });
+
+      document.getElementById('roadmapBody').addEventListener('change', (e) => {
+        const sel = e.target.closest('select[data-action="quick-status"]');
+        if (!sel) return;
+        const planId = sel.dataset.planId;
+        const taskId = sel.dataset.taskId;
+        const newStatus = sel.value;
+
+        const plan = state.plans.find(p => p.id === planId);
+        if (!plan) return;
+        const task = taskId ? (plan.tasks || []).find(t => t.id === taskId) : null;
+        if (taskId && !task) return;
+
+        const target = task || plan;
+        const previousStatus = target.status || 'pending';
+
+        if (newStatus === 'blocked') {
+          openBlockedNoteDialog(planId, taskId, previousStatus);
+          return;
+        }
+
+        target.status = newStatus;
+        if (newStatus === 'done') target.progress = 100;
+        else if (newStatus === 'pending') target.progress = 0;
+        else if (!target.progress || target.progress === 0 || target.progress === 100) {
+          target.progress = newStatus === 'spec' ? 25 : newStatus === 'dev' ? 50 : newStatus === 'uat' ? 85 : 20;
+        }
+        saveState();
+        renderAll();
+        showToast(`狀態已更新為「${STATUS_META[newStatus].label}」`);
+      });
+
+      // Drag and Drop Reordering for Sub-items
+      const roadmapBody = document.getElementById('roadmapBody');
+      let dragState = null;
+      let dropTarget = null;
+
+      function clearDropIndicators() {
+        roadmapBody.querySelectorAll('.drop-before, .drop-after').forEach(el => {
+          el.classList.remove('drop-before', 'drop-after');
+        });
+      }
+
+      // Avoid native <select> dropdown interference with row dragging
+      roadmapBody.addEventListener('mousedown', (e) => {
+        const sel = e.target.closest('select');
+        if (!sel) return;
+        const row = sel.closest('tr.task-row');
+        if (row) row.draggable = false;
+      });
+      window.addEventListener('mouseup', () => {
+        roadmapBody.querySelectorAll('tr.task-row[draggable="false"]').forEach(row => {
+          row.draggable = true;
+        });
+      });
+
+      roadmapBody.addEventListener('dragstart', (e) => {
+        const row = e.target.closest('tr.task-row');
+        if (!row || e.target.closest('select')) {
+          e.preventDefault();
+          return;
+        }
+        dragState = {
+          planId: row.dataset.planId,
+          taskId: row.dataset.taskId
+        };
+        dropTarget = null;
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', dragState.taskId);
+        }
+        requestAnimationFrame(() => row.classList.add('is-dragging'));
+      });
+
+      roadmapBody.addEventListener('dragover', (e) => {
+        if (!dragState) return;
+        const taskRow = e.target.closest('tr.task-row');
+        const planRow = e.target.closest('tr.plan-row');
+
+        if (taskRow) {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          clearDropIndicators();
+          if (taskRow.dataset.taskId === dragState.taskId) {
+            dropTarget = null;
+            return;
+          }
+          const rect = taskRow.getBoundingClientRect();
+          const position = (e.clientY - rect.top) < rect.height / 2 ? 'before' : 'after';
+          taskRow.classList.add(position === 'before' ? 'drop-before' : 'drop-after');
+          dropTarget = {
+            type: 'task',
+            planId: taskRow.dataset.planId,
+            taskId: taskRow.dataset.taskId,
+            position
+          };
+        } else if (planRow) {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          clearDropIndicators();
+          planRow.classList.add('drop-after');
+          dropTarget = {
+            type: 'plan',
+            planId: planRow.dataset.planId,
+            taskId: '',
+            position: 'after'
+          };
+        }
+      });
+
+      roadmapBody.addEventListener('dragleave', (e) => {
+        if (!roadmapBody.contains(e.relatedTarget)) {
+          clearDropIndicators();
+        }
+      });
+
+      roadmapBody.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (!dragState || !dropTarget) return;
+
+        const sourcePlan = state.plans.find(p => p.id === dragState.planId);
+        const targetPlan = state.plans.find(p => p.id === dropTarget.planId);
+        if (!sourcePlan || !targetPlan) return;
+
+        const srcIdx = (sourcePlan.tasks || []).findIndex(t => t.id === dragState.taskId);
+        if (srcIdx === -1) return;
+
+        if (dropTarget.type === 'task' && dropTarget.taskId === dragState.taskId) return;
+
+        const [movedTask] = sourcePlan.tasks.splice(srcIdx, 1);
+
+        if (dropTarget.type === 'plan') {
+          targetPlan.tasks.unshift(movedTask);
+        } else {
+          const targetIdx = (targetPlan.tasks || []).findIndex(t => t.id === dropTarget.taskId);
+          if (targetIdx === -1) {
+            targetPlan.tasks.push(movedTask);
+          } else {
+            const insertIdx = dropTarget.position === 'before' ? targetIdx : targetIdx + 1;
+            targetPlan.tasks.splice(insertIdx, 0, movedTask);
+          }
+        }
+
+        targetPlan.expanded = true;
+        if (sourcePlan.id !== targetPlan.id) {
+          if (movedTask.startMonth < targetPlan.startMonth) targetPlan.startMonth = movedTask.startMonth;
+          if (movedTask.endMonth > targetPlan.endMonth) targetPlan.endMonth = movedTask.endMonth;
+        }
+
+        saveState();
+        renderAll();
+        showToast(sourcePlan.id === targetPlan.id ? '已更新細項順序' : '已移動細項至目標計畫');
+      });
+
+      roadmapBody.addEventListener('dragend', () => {
+        clearDropIndicators();
+        roadmapBody.querySelectorAll('.is-dragging').forEach(el => el.classList.remove('is-dragging'));
+        roadmapBody.querySelectorAll('tr.task-row[draggable="false"]').forEach(row => {
+          row.draggable = true;
+        });
+        dragState = null;
+        dropTarget = null;
+      });
+
+      // Top Controls
+      document.getElementById('btnToggleAll').addEventListener('click', () => {
+        const plansWithTasks = state.plans.filter(p => (p.tasks || []).length > 0);
+        const allExpanded = plansWithTasks.every(p => p.expanded);
+        plansWithTasks.forEach(p => { p.expanded = !allExpanded; });
+        saveState();
+        renderTable();
+      });
+      document.getElementById('btnAddPlan').addEventListener('click', openAddPlanDialog);
+
+      // Filters & Search
+      document.getElementById('statusFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        statusFilter = btn.dataset.filter;
+        renderAll();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        btnClearSearch.classList.toggle('hidden', !searchQuery);
+        renderTable();
+      });
+      btnClearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        btnClearSearch.classList.add('hidden');
+        renderTable();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
