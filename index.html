@@ -110,6 +110,49 @@
       flex-shrink: 0;
     }
 
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
     button, input, select, textarea {
       font-family: inherit;
     }
@@ -792,13 +835,20 @@
     <!-- Top Header -->
     <header class="card header-card">
       <div class="header-meta">
-        <span class="period-pill">2027/01 – 2027/12</span>
+        <div class="pill-row">
+          <span class="period-pill">2027/01 – 2027/12</span>
+          <span id="modeBadge" class="mode-pill">SA 編輯模式</span>
+        </div>
         <h1>賓士保代 2027 年度專案執行計畫與進度總覽</h1>
       </div>
 
       <div class="header-actions">
+        <div class="mode-switch">
+          <button id="btnEditMode" type="button" class="mode-btn active">編輯模式</button>
+          <button id="btnClientMode" type="button" class="mode-btn">客戶檢視模式</button>
+        </div>
         <button id="btnToggleAll" type="button" class="btn btn-secondary hidden">全部收合</button>
-        <button id="btnAddPlan" type="button" class="btn btn-primary">+ 新增主計畫</button>
+        <button id="btnAddPlan" type="button" class="btn btn-primary edit-only">+ 新增主計畫</button>
       </div>
     </header>
 
@@ -1112,6 +1162,7 @@
       }
 
       let state = loadState();
+      let isClientMode = false;
       let statusFilter = 'all';
       let searchQuery = '';
       let pendingConfirmAction = null;
@@ -1279,12 +1330,14 @@
                   </span>
                 </div>
               </div>
-              <div>
-                <button type="button" data-action="edit-blocked-note" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task ? task.id : '')}"
-                        class="btn btn-secondary btn-sm">
-                  編輯備註
-                </button>
-              </div>
+              ${!isClientMode ? `
+                <div>
+                  <button type="button" data-action="edit-blocked-note" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task ? task.id : '')}"
+                          class="btn btn-secondary btn-sm">
+                    編輯備註
+                  </button>
+                </div>
+              ` : ''}
             </div>
           `;
         }).join('');
@@ -1351,7 +1404,7 @@
           const planCode = plan.code || String(pIdx + 1);
           const planColor = plan.color || PLAN_COLORS[pIdx % PLAN_COLORS.length];
 
-          const statusCellHtml = hasTasks
+          const statusCellHtml = (hasTasks || isClientMode)
             ? renderStatusBadge(summary.status)
             : renderStatusSelect(plan.id, '', summary.status);
 
@@ -1364,12 +1417,14 @@
                     <span class="plan-title-text">${escapeHtml(planCode)}. ${escapeHtml(plan.title)}</span>
                     ${hasTasks ? `<span style="font-size: 12px; color: var(--muted); font-weight: 400; flex-shrink: 0;">(${tasks.length}項)</span>` : ''}
                   </button>
-                  <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
-                    <button type="button" data-action="edit-plan" data-plan-id="${escapeHtml(plan.id)}" class="btn-ghost" title="編輯主計畫">✎</button>
-                    <button type="button" data-action="add-task" data-plan-id="${escapeHtml(plan.id)}" class="add-task-btn">
-                      + 新增細項
-                    </button>
-                  </div>
+                  ${!isClientMode ? `
+                    <div style="display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                      <button type="button" data-action="edit-plan" data-plan-id="${escapeHtml(plan.id)}" class="btn-ghost" title="編輯主計畫">✎</button>
+                      <button type="button" data-action="add-task" data-plan-id="${escapeHtml(plan.id)}" class="add-task-btn">
+                        + 新增細項
+                      </button>
+                    </div>
+                  ` : ''}
                 </div>
               </td>
               <td class="col-status">${statusCellHtml}</td>
@@ -1383,18 +1438,20 @@
             filteredTasks.forEach((task, tIdx) => {
               const subCode = `${planCode}.${tIdx + 1}`;
               rowsHtml += `
-                <tr class="task-row" draggable="true" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}">
+                <tr class="task-row" draggable="${!isClientMode}" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}">
                   <td class="col-name">
                     <div class="task-name-wrap">
-                      <span class="drag-handle" title="按住拖拉調整細項順序">⋮⋮</span>
+                      ${!isClientMode ? `<span class="drag-handle" title="按住拖拉調整細項順序">⋮⋮</span>` : ''}
                       <span class="sub-code">${escapeHtml(subCode)}</span>
-                      <button type="button" data-action="edit-task" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}"
-                              class="task-edit-trigger" title="點擊編輯或刪除此細項">
-                        ${escapeHtml(task.title)}
-                      </button>
+                      ${!isClientMode ? `
+                        <button type="button" data-action="edit-task" data-plan-id="${escapeHtml(plan.id)}" data-task-id="${escapeHtml(task.id)}"
+                                class="task-edit-trigger" title="點擊編輯或刪除此細項">
+                          ${escapeHtml(task.title)}
+                        </button>
+                      ` : `<span>${escapeHtml(task.title)}</span>`}
                     </div>
                   </td>
-                  <td class="col-status">${renderStatusSelect(plan.id, task.id, task.status)}</td>
+                  <td class="col-status">${isClientMode ? renderStatusBadge(task.status) : renderStatusSelect(plan.id, task.id, task.status)}</td>
                   <td class="col-progress" style="color: var(--muted);">${Number(task.progress || 0)}%</td>
                   <td class="col-range">${formatRange(task.startMonth, task.endMonth)}</td>
                   ${renderGanttCells(task.startMonth, task.endMonth, planColor, false)}
@@ -1415,10 +1472,36 @@
         }
       }
 
+      function renderModeUI() {
+        const btnEdit = document.getElementById('btnEditMode');
+        const btnClient = document.getElementById('btnClientMode');
+        const modeBadge = document.getElementById('modeBadge');
+        const editOnlyEls = document.querySelectorAll('.edit-only');
+
+        if (isClientMode) {
+          btnClient.classList.add('active');
+          btnEdit.classList.remove('active');
+          modeBadge.textContent = '客戶檢視模式';
+          modeBadge.style.background = 'rgba(5, 150, 105, 0.12)';
+          modeBadge.style.color = 'var(--success)';
+          modeBadge.style.border = '1px solid rgba(5, 150, 105, 0.28)';
+          editOnlyEls.forEach(el => el.classList.add('hidden'));
+        } else {
+          btnEdit.classList.add('active');
+          btnClient.classList.remove('active');
+          modeBadge.textContent = 'SA 編輯模式';
+          modeBadge.style.background = 'rgba(37, 99, 235, 0.10)';
+          modeBadge.style.color = 'var(--primary)';
+          modeBadge.style.border = '1px solid rgba(37, 99, 235, 0.25)';
+          editOnlyEls.forEach(el => el.classList.remove('hidden'));
+        }
+      }
+
       function renderAll() {
         renderPendingConfirmSection();
         renderFilterChips();
         renderTable();
+        renderModeUI();
       }
 
       // Populate Dialog Selects
@@ -1821,6 +1904,10 @@
       });
 
       roadmapBody.addEventListener('dragstart', (e) => {
+        if (isClientMode) {
+          e.preventDefault();
+          return;
+        }
         const row = e.target.closest('tr.task-row');
         if (!row || e.target.closest('select')) {
           e.preventDefault();
@@ -1929,6 +2016,14 @@
       });
 
       // Top Controls
+      document.getElementById('btnEditMode').addEventListener('click', () => {
+        isClientMode = false;
+        renderAll();
+      });
+      document.getElementById('btnClientMode').addEventListener('click', () => {
+        isClientMode = true;
+        renderAll();
+      });
       document.getElementById('btnToggleAll').addEventListener('click', () => {
         const plansWithTasks = state.plans.filter(p => (p.tasks || []).length > 0);
         const allExpanded = plansWithTasks.every(p => p.expanded);
