@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>賓士保代 2027 年度專案執行計畫與進度總覽</title>
   <style>
     :root {
@@ -827,6 +826,52 @@
     .hidden {
       display: none !important;
     }
+
+    .btn:focus-visible, .mode-btn:focus-visible, .dialog-close:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .publish-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--fg);
+    }
+
+    .publish-step {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .publish-step-title {
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .publish-step-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .share-url-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .share-url-row .field-input {
+      font-family: monospace;
+      font-size: 12px;
+      background: var(--card);
+    }
   </style>
 </head>
 <body>
@@ -838,25 +883,28 @@
         <div class="pill-row">
           <span class="period-pill">2027/01 – 2027/12</span>
           <span id="modeBadge" class="mode-pill">SA 編輯模式</span>
+          <span id="versionPill" class="period-pill hidden"></span>
         </div>
         <h1>賓士保代 2027 年度專案執行計畫與進度總覽</h1>
       </div>
 
       <div class="header-actions">
-        <div class="mode-switch">
+        <div id="modeSwitchWrap" class="mode-switch">
           <button id="btnEditMode" type="button" class="mode-btn active">編輯模式</button>
           <button id="btnClientMode" type="button" class="mode-btn">客戶檢視模式</button>
         </div>
         <button id="btnToggleAll" type="button" class="btn btn-secondary hidden">全部收合</button>
+        <button id="btnShareLink" type="button" class="btn btn-secondary edit-only" title="複製含目前排程的分享連結，客戶開啟即自動進入唯讀檢視模式">複製分享連結</button>
+        <button id="btnExportHtml" type="button" class="btn btn-secondary edit-only" title="下載內含最新進度的 index.html，覆蓋上傳至 GitHub 即可同步給客戶">發布下載 HTML</button>
         <button id="btnAddPlan" type="button" class="btn btn-primary edit-only">+ 新增主計畫</button>
       </div>
     </header>
 
     <!-- Toast -->
-    <div id="toast" class="toast hidden"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
     <!-- 【待確認】 Block -->
-    <section id="pendingConfirmSection" class="card pending-section">
+    <section id="pendingConfirmSection" class="card pending-section" style="border-color: var(--border);">
       <div class="pending-header">
         <div class="pending-title-wrap">
           <span class="pending-icon">!</span>
@@ -865,7 +913,7 @@
             <p class="pending-desc">狀態選為「待確認」的計畫／細項與備註將自動彙整於此處，方便與客戶對焦</p>
           </div>
         </div>
-        <span id="pendingConfirmCount" class="count-badge">0 項待確認</span>
+        <span id="pendingConfirmCount" class="count-badge" style="background: rgba(5, 150, 105, 0.12); color: var(--success);">0 項待確認</span>
       </div>
 
       <div id="pendingConfirmList" class="pending-list"></div>
@@ -875,7 +923,7 @@
     <section class="card filter-card">
       <div class="filter-top">
         <div class="search-box">
-          <input id="searchInput" type="text" class="search-input" placeholder="搜尋計畫、細項名稱或備註..." />
+          <input id="searchInput" type="text" class="search-input" placeholder="搜尋計畫、細項名稱或備註...">
           <button id="btnClearSearch" type="button" class="clear-search-btn hidden">✕</button>
         </div>
         <div id="statusFilters" class="status-chips"></div>
@@ -934,7 +982,7 @@
         <button id="btnCloseTaskDialog" type="button" class="dialog-close">✕</button>
       </div>
 
-      <input type="hidden" id="fieldTaskId" />
+      <input type="hidden" id="fieldTaskId" value="">
 
       <div class="field-group">
         <label class="field-label" for="fieldPlanId">所屬主計畫</label>
@@ -943,7 +991,7 @@
 
       <div class="field-group">
         <label class="field-label" for="fieldTitle">細項名稱 <span style="color: var(--error);">*</span></label>
-        <input id="fieldTitle" type="text" required class="field-input" placeholder="例如：1.4 異常資料補傳機制測試" />
+        <input id="fieldTitle" type="text" required="" class="field-input" placeholder="例如：1.4 異常資料補傳機制測試">
       </div>
 
       <div class="form-grid-2">
@@ -956,7 +1004,7 @@
             <label class="field-label" for="fieldProgress">完成進度</label>
             <span id="fieldProgressReadout" style="font-family: monospace; font-weight: 700;">0%</span>
           </div>
-          <input id="fieldProgress" type="range" min="0" max="100" step="5" value="0" style="width: 100%; margin-top: 8px; accent-color: var(--primary);" />
+          <input id="fieldProgress" type="range" min="0" max="100" step="5" value="0" style="width: 100%; margin-top: 8px; accent-color: var(--primary);">
         </div>
       </div>
 
@@ -1026,11 +1074,11 @@
         <button id="btnClosePlanDialog" type="button" class="dialog-close">✕</button>
       </div>
 
-      <input type="hidden" id="fieldEditPlanId" />
+      <input type="hidden" id="fieldEditPlanId">
 
       <div class="field-group">
         <label class="field-label" for="fieldPlanTitle">主計畫名稱 <span style="color: var(--error);">*</span></label>
-        <input id="fieldPlanTitle" type="text" required class="field-input" placeholder="例如：客戶端報表匯出模組" />
+        <input id="fieldPlanTitle" type="text" required="" class="field-input" placeholder="例如：客戶端報表匯出模組">
       </div>
 
       <div class="form-grid-2">
@@ -1046,7 +1094,7 @@
 
       <div class="field-group">
         <label class="field-label" for="fieldPlanNote">主目標 / 交付摘要</label>
-        <input id="fieldPlanNote" type="text" class="field-input" placeholder="例如：完成全案自動化整合與上線" />
+        <input id="fieldPlanNote" type="text" class="field-input" placeholder="例如：完成全案自動化整合與上線">
       </div>
 
       <div class="dialog-foot">
@@ -1070,6 +1118,167 @@
     </div>
   </dialog>
 
+  <!-- Publish & Client URL Guide Dialog -->
+  <dialog id="publishDialog">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <h2>已下載發布版 index.html</h2>
+        <button id="btnClosePublishDialog" type="button" class="dialog-close" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="publish-steps">
+        <div class="publish-step">
+          <div class="publish-step-title">步驟 1：覆蓋上傳至 GitHub</div>
+          <p class="publish-step-desc">剛下載的 <code>index.html</code> 已內含您目前所有的主計畫、細項、進度與待確認備註，請覆蓋上傳並推送至 GitHub Pages。</p>
+        </div>
+
+        <div class="publish-step">
+          <div class="publish-step-title">步驟 2：分享「客戶專屬唯讀網址」</div>
+          <p id="publishUrlHint" class="publish-step-desc">客戶開啟下方網址時，系統會自動鎖定為「客戶檢視模式」，隱藏所有編輯與發布按鈕。</p>
+          <div class="share-url-row">
+            <input id="clientModeUrlInput" type="text" readonly="" class="field-input" aria-label="客戶專屬唯讀網址">
+            <button id="btnCopyClientUrl" type="button" class="btn btn-primary" style="flex-shrink: 0;">複製網址</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-foot" style="justify-content: space-between;">
+        <button id="btnResetToPublished" type="button" class="btn btn-ghost" style="color: var(--muted);">還原為網頁已發布版本</button>
+        <button id="btnDonePublishDialog" type="button" class="btn btn-secondary">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Manual Copy Fallback Dialog (shown only if clipboard access is blocked) -->
+  <dialog id="copyFallbackDialog" class="dialog-sm">
+    <div class="dialog-form">
+      <div class="dialog-head">
+        <h3>請手動複製分享連結</h3>
+        <button id="btnCloseCopyFallback" type="button" class="dialog-close" aria-label="關閉">✕</button>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: var(--muted);">瀏覽器限制自動寫入剪貼簿，請全選下方網址後按 Ctrl+C（或長按複製）：</p>
+      <input id="copyFallbackInput" type="text" readonly="" class="field-input" style="font-family: monospace; font-size: 12px;">
+      <div class="dialog-foot">
+        <button id="btnDoneCopyFallback" type="button" class="btn btn-primary">關閉</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script id="initialRoadmapData" type="application/json">
+{
+  "publishedAt": "2026-12-09T01:25:38.417Z",
+  "plans": [
+    {
+      "id": "p1",
+      "code": "1",
+      "title": "要保人資料串接",
+      "status": "pending",
+      "progress": 0,
+      "startMonth": 1,
+      "endMonth": 5,
+      "color": "var(--chart-1)",
+      "note": "",
+      "blockedNote": "",
+      "expanded": true,
+      "tasks": [
+        {
+          "id": "t-1796718557442",
+          "title": "制定資料介接規格書",
+          "status": "pending",
+          "progress": 0,
+          "startMonth": 1,
+          "endMonth": 1,
+          "note": "",
+          "blockedNote": ""
+        },
+        {
+          "id": "t-1796720351923",
+          "title": "賓士聯絡保險公司(規格˙書完成後提供保險公司)",
+          "status": "pending",
+          "progress": 0,
+          "startMonth": 1,
+          "endMonth": 2,
+          "note": "",
+          "blockedNote": ""
+        },
+        {
+          "id": "t-1796719643858",
+          "title": "程式開發",
+          "status": "pending",
+          "progress": 0,
+          "startMonth": 1,
+          "endMonth": 3,
+          "note": "",
+          "blockedNote": "泰安街接不通"
+        },
+        {
+          "id": "t-1796779512130",
+          "title": "系統測試",
+          "status": "pending",
+          "progress": 0,
+          "startMonth": 3,
+          "endMonth": 4,
+          "note": "",
+          "blockedNote": ""
+        },
+        {
+          "id": "t-1796779524198",
+          "title": "功能上線",
+          "status": "pending",
+          "progress": 0,
+          "startMonth": 5,
+          "endMonth": 5,
+          "note": "",
+          "blockedNote": ""
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "code": "2",
+      "title": "定期排程交叉比對客戶資訊警訊(依要保人資料串接時程異動)",
+      "status": "pending",
+      "progress": 0,
+      "startMonth": 5,
+      "endMonth": 6,
+      "color": "var(--warning)",
+      "note": "",
+      "blockedNote": "",
+      "expanded": false,
+      "tasks": []
+    },
+    {
+      "id": "p3",
+      "code": "3",
+      "title": "要保人簽名簡訊雙向 Log 紀錄(依要保人資料串接時程異動)",
+      "status": "pending",
+      "progress": 0,
+      "startMonth": 6,
+      "endMonth": 9,
+      "color": "var(--chart-4)",
+      "note": "",
+      "blockedNote": "測試",
+      "expanded": false,
+      "tasks": []
+    },
+    {
+      "id": "p4",
+      "code": "4",
+      "title": "多保險公司報價單（華南、泰安、國泰）",
+      "status": "pending",
+      "progress": 0,
+      "startMonth": 1,
+      "endMonth": 9,
+      "color": "var(--success)",
+      "note": "",
+      "blockedNote": "",
+      "expanded": false,
+      "tasks": []
+    }
+  ]
+}
+  </script>
+
   <script>
     (function () {
       const STORAGE_KEY = 'sa_roadmap_2027_standalone_v2';
@@ -1086,8 +1295,9 @@
 
       const PLAN_COLORS = ['var(--chart-1)', 'var(--warning)', 'var(--chart-4)', 'var(--success)', 'var(--chart-2)', 'var(--chart-5)'];
 
-      function getDefaultData() {
+      function getFallbackDefaultData() {
         return {
+          publishedAt: '',
           plans: [
             {
               id: 'p1',
@@ -1149,26 +1359,117 @@
         };
       }
 
-      function loadState() {
+      function safeJsonForHtml(obj) {
+        return JSON.stringify(obj, null, 2)
+          .replace(/</g, '\\u003c')
+          .replace(/>/g, '\\u003e')
+          .replace(/&/g, '\\u0026')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+      }
+
+      function sanitizeColor(color, index) {
+        if (typeof color === 'string') {
+          if (PLAN_COLORS.includes(color)) return color;
+          if (/^#[0-9a-fA-F]{6}$/.test(color)) return color;
+        }
+        return PLAN_COLORS[index % PLAN_COLORS.length];
+      }
+
+      function clampMonth(val, fallback) {
+        const n = Number.parseInt(val, 10);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.min(12, Math.max(1, n));
+      }
+
+      function clampProgress(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return 0;
+        return Math.min(100, Math.max(0, Math.round(n)));
+      }
+
+      function sanitizeStatus(status) {
+        return Object.hasOwn(STATUS_META, status) ? status : 'pending';
+      }
+
+      function sanitizeState(raw) {
+        if (!raw || !Array.isArray(raw.plans)) return null;
+        const plans = raw.plans.map((p, idx) => {
+          const startMonth = clampMonth(p?.startMonth, 1);
+          const endMonth = Math.max(startMonth, clampMonth(p?.endMonth, startMonth));
+          const tasks = Array.isArray(p?.tasks) ? p.tasks.map((t, tIdx) => {
+            const tStart = clampMonth(t?.startMonth, startMonth);
+            const tEnd = Math.max(tStart, clampMonth(t?.endMonth, tStart));
+            return {
+              id: typeof t?.id === 'string' && t.id ? t.id : `t_${idx}_${tIdx}`,
+              title: typeof t?.title === 'string' ? t.title : '未命名細項',
+              status: sanitizeStatus(t?.status),
+              progress: clampProgress(t?.progress),
+              startMonth: tStart,
+              endMonth: tEnd,
+              note: typeof t?.note === 'string' ? t.note : '',
+              blockedNote: typeof t?.blockedNote === 'string' ? t.blockedNote : ''
+            };
+          }) : [];
+          return {
+            id: typeof p?.id === 'string' && p.id ? p.id : `p_${idx}`,
+            code: typeof p?.code === 'string' && p.code ? p.code : String(idx + 1),
+            title: typeof p?.title === 'string' ? p.title : '未命名計畫',
+            status: sanitizeStatus(p?.status),
+            progress: clampProgress(p?.progress),
+            startMonth,
+            endMonth,
+            color: sanitizeColor(p?.color, idx),
+            note: typeof p?.note === 'string' ? p.note : '',
+            blockedNote: typeof p?.blockedNote === 'string' ? p.blockedNote : '',
+            expanded: Boolean(p?.expanded),
+            tasks
+          };
+        });
+        return {
+          publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : '',
+          plans
+        };
+      }
+
+      function getDefaultData() {
+        try {
+          const el = document.getElementById('initialRoadmapData');
+          if (el && el.textContent.trim()) {
+            const parsed = JSON.parse(el.textContent);
+            const clean = sanitizeState(parsed);
+            if (clean) return clean;
+          }
+        } catch {
+          // Fall back to built-in default data
+        }
+        return getFallbackDefaultData();
+      }
+
+      function loadLocalState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return getDefaultData();
           const parsed = JSON.parse(raw);
-          if (!parsed || !Array.isArray(parsed.plans)) return getDefaultData();
-          return parsed;
+          const clean = sanitizeState(parsed);
+          return clean || getDefaultData();
         } catch {
           return getDefaultData();
         }
       }
 
-      let state = loadState();
+      let state = getDefaultData();
       let isClientMode = false;
+      let isLockedClientView = false;
+      let isSnapshotMode = false;
+      let snapshotCreatedAt = '';
       let statusFilter = 'all';
       let searchQuery = '';
       let pendingConfirmAction = null;
       let pendingBlockedContext = null;
 
       function saveState() {
+        if (isSnapshotMode || isLockedClientView) return;
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {
@@ -1402,7 +1703,7 @@
           const isExpanded = hasTasks && ((q || statusFilter !== 'all') ? true : plan.expanded);
           const caret = isExpanded ? '▾' : '▸';
           const planCode = plan.code || String(pIdx + 1);
-          const planColor = plan.color || PLAN_COLORS[pIdx % PLAN_COLORS.length];
+          const planColor = sanitizeColor(plan.color, pIdx);
 
           const statusCellHtml = (hasTasks || isClientMode)
             ? renderStatusBadge(summary.status)
@@ -1472,16 +1773,34 @@
         }
       }
 
+      function formatTimestamp(isoOrMs) {
+        if (!isoOrMs) return '';
+        const d = new Date(isoOrMs);
+        if (Number.isNaN(d.getTime())) return '';
+        return new Intl.DateTimeFormat('zh-TW', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(d);
+      }
+
       function renderModeUI() {
         const btnEdit = document.getElementById('btnEditMode');
         const btnClient = document.getElementById('btnClientMode');
+        const modeSwitchWrap = document.getElementById('modeSwitchWrap');
         const modeBadge = document.getElementById('modeBadge');
+        const versionPill = document.getElementById('versionPill');
         const editOnlyEls = document.querySelectorAll('.edit-only');
+
+        modeSwitchWrap.classList.toggle('hidden', isLockedClientView);
 
         if (isClientMode) {
           btnClient.classList.add('active');
           btnEdit.classList.remove('active');
-          modeBadge.textContent = '客戶檢視模式';
+          modeBadge.textContent = isSnapshotMode ? '客戶檢視模式（分享快照）' : '客戶檢視模式';
           modeBadge.style.background = 'rgba(5, 150, 105, 0.12)';
           modeBadge.style.color = 'var(--success)';
           modeBadge.style.border = '1px solid rgba(5, 150, 105, 0.28)';
@@ -1494,6 +1813,21 @@
           modeBadge.style.color = 'var(--primary)';
           modeBadge.style.border = '1px solid rgba(37, 99, 235, 0.25)';
           editOnlyEls.forEach(el => el.classList.remove('hidden'));
+        }
+
+        if (isSnapshotMode && snapshotCreatedAt) {
+          versionPill.textContent = `快照時間：${formatTimestamp(snapshotCreatedAt)}`;
+          versionPill.classList.remove('hidden');
+        } else if (state.publishedAt) {
+          const formatted = formatTimestamp(state.publishedAt);
+          if (formatted) {
+            versionPill.textContent = `已發布版本：${formatted}`;
+            versionPill.classList.remove('hidden');
+          } else {
+            versionPill.classList.add('hidden');
+          }
+        } else {
+          versionPill.classList.add('hidden');
         }
       }
 
@@ -2015,8 +2349,252 @@
         dropTarget = null;
       });
 
+      // Share Link (Scheme B) & Publish HTML (Scheme A) Helpers
+      function bytesToBase64Url(bytes) {
+        let bin = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          bin += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+        }
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function base64UrlToBytes(str) {
+        const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((str.length + 3) % 4);
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function encodeStateToHash(stateObj) {
+        const payload = {
+          v: 1,
+          t: new Date().toISOString(),
+          plans: stateObj.plans
+        };
+        const rawBytes = new TextEncoder().encode(JSON.stringify(payload));
+        if ('CompressionStream' in window) {
+          try {
+            const cs = new CompressionStream('deflate-raw');
+            const writer = cs.writable.getWriter();
+            writer.write(rawBytes);
+            writer.close();
+            const compressedBuf = await new Response(cs.readable).arrayBuffer();
+            return 'z.' + bytesToBase64Url(new Uint8Array(compressedBuf));
+          } catch {
+            // Fall back to uncompressed UTF-8 encoding
+          }
+        }
+        return 'u.' + bytesToBase64Url(rawBytes);
+      }
+
+      async function decodeStateFromHash(encoded) {
+        if (typeof encoded !== 'string' || encoded.length < 3) {
+          throw new Error('Empty share payload');
+        }
+        const prefix = encoded.slice(0, 2);
+        const body = encoded.slice(2);
+        const rawBytes = base64UrlToBytes(body);
+        let jsonBytes;
+
+        if (prefix === 'z.') {
+          if (!('DecompressionStream' in window)) {
+            throw new Error('DecompressionStream unavailable');
+          }
+          const ds = new DecompressionStream('deflate-raw');
+          const writer = ds.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const decompressedBuf = await new Response(ds.readable).arrayBuffer();
+          jsonBytes = new Uint8Array(decompressedBuf);
+        } else if (prefix === 'u.') {
+          jsonBytes = rawBytes;
+        } else {
+          throw new Error('Unknown share payload version');
+        }
+
+        const jsonStr = new TextDecoder('utf-8', { fatal: true }).decode(jsonBytes);
+        const parsed = JSON.parse(jsonStr);
+        const clean = sanitizeState(parsed);
+        if (!clean) throw new Error('Invalid roadmap structure');
+        return {
+          state: clean,
+          createdAt: typeof parsed.t === 'string' ? parsed.t : ''
+        };
+      }
+
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          previousFocus?.focus({ preventScroll: true });
+        }
+      }
+
+      const copyFallbackDialog = document.getElementById('copyFallbackDialog');
+      const copyFallbackInput = document.getElementById('copyFallbackInput');
+
+      function openCopyFallback(text) {
+        copyFallbackInput.value = text;
+        copyFallbackDialog.showModal();
+        copyFallbackInput.focus();
+        copyFallbackInput.select();
+      }
+
+      document.getElementById('btnCloseCopyFallback').addEventListener('click', () => copyFallbackDialog.close());
+      document.getElementById('btnDoneCopyFallback').addEventListener('click', () => copyFallbackDialog.close());
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fall through to legacy copy
+          }
+        }
+        if (legacyCopy(text)) return true;
+        openCopyFallback(text);
+        return false;
+      }
+
+      function buildClientUrl() {
+        const url = new URL(location.href);
+        url.searchParams.set('mode', 'client');
+        url.hash = '';
+        return url.toString();
+      }
+
+      const publishDialog = document.getElementById('publishDialog');
+      const clientModeUrlInput = document.getElementById('clientModeUrlInput');
+      const publishUrlHint = document.getElementById('publishUrlHint');
+
+      document.getElementById('btnClosePublishDialog').addEventListener('click', () => publishDialog.close());
+      document.getElementById('btnDonePublishDialog').addEventListener('click', () => publishDialog.close());
+
+      document.getElementById('btnCopyClientUrl').addEventListener('click', async () => {
+        const val = clientModeUrlInput.value;
+        if (!val) return;
+        const ok = await copyText(val);
+        if (ok) showToast('已複製客戶專屬唯讀網址');
+      });
+
+      document.getElementById('btnResetToPublished').addEventListener('click', () => {
+        publishDialog.close();
+        openConfirm(
+          '還原為網頁已發布版本',
+          '確定要清除本機瀏覽器內的未發布暫存草稿，並還原為目前網頁內嵌的已發布版本嗎？',
+          () => {
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              // Ignore storage errors
+            }
+            state = getDefaultData();
+            renderAll();
+            showToast('已還原為網頁已發布版本');
+          }
+        );
+      });
+
+      function exportPublishedHtml() {
+        const publishedAt = new Date().toISOString();
+        state.publishedAt = publishedAt;
+        saveState();
+        renderModeUI();
+
+        const exportPayload = {
+          publishedAt,
+          plans: state.plans
+        };
+
+        const clone = document.documentElement.cloneNode(true);
+        const dataScript = clone.querySelector('#initialRoadmapData');
+        if (dataScript) {
+          dataScript.textContent = '\n' + safeJsonForHtml(exportPayload) + '\n  ';
+        }
+
+        ['pendingConfirmList', 'statusFilters', 'roadmapBody', 'fieldStartMonth', 'fieldEndMonth', 'fieldPlanStart', 'fieldPlanEnd', 'fieldStatus', 'fieldPlanId'].forEach(id => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.replaceChildren();
+        });
+
+        const cloneToast = clone.querySelector('#toast');
+        if (cloneToast) {
+          cloneToast.textContent = '';
+          cloneToast.classList.add('hidden');
+        }
+        const cloneEmpty = clone.querySelector('#emptyState');
+        if (cloneEmpty) cloneEmpty.classList.add('hidden');
+
+        const cloneToggleAll = clone.querySelector('#btnToggleAll');
+        if (cloneToggleAll) cloneToggleAll.classList.add('hidden');
+
+        const cloneClearSearch = clone.querySelector('#btnClearSearch');
+        if (cloneClearSearch) cloneClearSearch.classList.add('hidden');
+
+        const cloneSearchInput = clone.querySelector('#searchInput');
+        if (cloneSearchInput) cloneSearchInput.removeAttribute('value');
+
+        clone.querySelectorAll('dialog[open]').forEach(d => d.removeAttribute('open'));
+
+        const cloneSwitch = clone.querySelector('#modeSwitchWrap');
+        if (cloneSwitch) cloneSwitch.classList.remove('hidden');
+
+        const cloneBtnEdit = clone.querySelector('#btnEditMode');
+        if (cloneBtnEdit) cloneBtnEdit.classList.add('active');
+
+        const cloneBtnClient = clone.querySelector('#btnClientMode');
+        if (cloneBtnClient) cloneBtnClient.classList.remove('active');
+
+        const cloneBadge = clone.querySelector('#modeBadge');
+        if (cloneBadge) {
+          cloneBadge.textContent = 'SA 編輯模式';
+          cloneBadge.removeAttribute('style');
+        }
+
+        const cloneVersionPill = clone.querySelector('#versionPill');
+        if (cloneVersionPill) {
+          cloneVersionPill.textContent = '';
+          cloneVersionPill.classList.add('hidden');
+        }
+
+        clone.querySelectorAll('.edit-only').forEach(el => el.classList.remove('hidden'));
+
+        const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = 'index.html';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          clientModeUrlInput.value = buildClientUrl();
+          publishUrlHint.textContent = '客戶開啟下方網址時，系統會自動鎖定為「客戶檢視模式」，隱藏所有編輯與發布按鈕。';
+        } else {
+          clientModeUrlInput.value = '?mode=client';
+          publishUrlHint.textContent = '您目前為本機開啟檔案，上傳至 GitHub Pages 後，請在網址後方加上 ?mode=client（例如 https://weder0809.github.io/-2027-/?mode=client）分享給客戶。';
+        }
+        publishDialog.showModal();
+      }
+
       // Top Controls
       document.getElementById('btnEditMode').addEventListener('click', () => {
+        if (isLockedClientView) return;
         isClientMode = false;
         renderAll();
       });
@@ -2024,6 +2602,21 @@
         isClientMode = true;
         renderAll();
       });
+      document.getElementById('btnShareLink').addEventListener('click', async () => {
+        try {
+          const encoded = await encodeStateToHash(state);
+          const url = new URL(location.href);
+          url.searchParams.set('mode', 'client');
+          url.hash = 'data=' + encoded;
+          const ok = await copyText(url.toString());
+          if (ok) {
+            showToast('已複製分享連結（客戶開啟即自動進入唯讀模式）');
+          }
+        } catch {
+          showToast('產生分享連結失敗，請重試');
+        }
+      });
+      document.getElementById('btnExportHtml').addEventListener('click', exportPublishedHtml);
       document.getElementById('btnToggleAll').addEventListener('click', () => {
         const plansWithTasks = state.plans.filter(p => (p.tasks || []).length > 0);
         const allExpanded = plansWithTasks.every(p => p.expanded);
@@ -2055,8 +2648,44 @@
         renderTable();
       });
 
-      renderAll();
+      async function initApp() {
+        const searchParams = new URLSearchParams(location.search);
+        const modeParam = (searchParams.get('mode') || searchParams.get('view') || '').toLowerCase();
+        const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
+        const hashParams = new URLSearchParams(rawHash);
+        const hashData = hashParams.get('data');
+
+        isLockedClientView = modeParam === 'client';
+
+        if (hashData) {
+          try {
+            const decoded = await decodeStateFromHash(hashData);
+            state = decoded.state;
+            isSnapshotMode = true;
+            snapshotCreatedAt = decoded.createdAt;
+            isClientMode = true;
+            renderAll();
+            return;
+          } catch {
+            showToast('分享連結資料格式無效，已改為載入已發布版本');
+          }
+        }
+
+        if (isLockedClientView) {
+          state = getDefaultData();
+          isClientMode = true;
+        } else {
+          state = loadLocalState();
+          isClientMode = false;
+        }
+
+        renderAll();
+      }
+
+      window.addEventListener('hashchange', initApp);
+      initApp();
     })();
   </script>
-</body>
-</html>
+
+
+</body></html>
