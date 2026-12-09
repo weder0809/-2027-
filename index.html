@@ -882,21 +882,21 @@
       <div class="header-meta">
         <div class="pill-row">
           <span class="period-pill">2027/01 – 2027/12</span>
-          <span id="modeBadge" class="mode-pill">SA 編輯模式</span>
+          <span id="modeBadge" class="mode-pill" style="background: rgba(5, 150, 105, 0.12); color: var(--success); border: 1px solid rgba(5, 150, 105, 0.28);">客戶檢視模式</span>
           <span id="versionPill" class="period-pill hidden"></span>
         </div>
         <h1>賓士保代 2027 年度專案執行計畫與進度總覽</h1>
       </div>
 
       <div class="header-actions">
-        <div id="modeSwitchWrap" class="mode-switch">
-          <button id="btnEditMode" type="button" class="mode-btn active">編輯模式</button>
-          <button id="btnClientMode" type="button" class="mode-btn">客戶檢視模式</button>
+        <div id="modeSwitchWrap" class="mode-switch hidden">
+          <button id="btnEditMode" type="button" class="mode-btn">編輯模式</button>
+          <button id="btnClientMode" type="button" class="mode-btn active">客戶檢視模式</button>
         </div>
         <button id="btnToggleAll" type="button" class="btn btn-secondary hidden">全部收合</button>
-        <button id="btnShareLink" type="button" class="btn btn-secondary edit-only" title="複製含目前排程的分享連結，客戶開啟即自動進入唯讀檢視模式">複製分享連結</button>
-        <button id="btnExportHtml" type="button" class="btn btn-secondary edit-only" title="下載內含最新進度的 index.html，覆蓋上傳至 GitHub 即可同步給客戶">發布下載 HTML</button>
-        <button id="btnAddPlan" type="button" class="btn btn-primary edit-only">+ 新增主計畫</button>
+        <button id="btnShareLink" type="button" class="btn btn-secondary edit-only hidden" title="複製含目前排程的分享連結，客戶開啟即自動進入唯讀檢視模式">複製分享連結</button>
+        <button id="btnExportHtml" type="button" class="btn btn-secondary edit-only hidden" title="下載內含最新進度的 index.html，覆蓋上傳至 GitHub 即可同步給客戶">發布下載 HTML</button>
+        <button id="btnAddPlan" type="button" class="btn btn-primary edit-only hidden">+ 新增主計畫</button>
       </div>
     </header>
 
@@ -982,7 +982,7 @@
         <button id="btnCloseTaskDialog" type="button" class="dialog-close">✕</button>
       </div>
 
-      <input type="hidden" id="fieldTaskId" value="">
+      <input type="hidden" id="fieldTaskId">
 
       <div class="field-group">
         <label class="field-label" for="fieldPlanId">所屬主計畫</label>
@@ -1129,15 +1129,24 @@
       <div class="publish-steps">
         <div class="publish-step">
           <div class="publish-step-title">步驟 1：覆蓋上傳至 GitHub</div>
-          <p class="publish-step-desc">剛下載的 <code>index.html</code> 已內含您目前所有的主計畫、細項、進度與待確認備註，請覆蓋上傳並推送至 GitHub Pages。</p>
+          <p class="publish-step-desc">剛下載的 <code>index.html</code> 已內含您目前所有的主計畫、細項、進度與待確認備註，且<strong>預設會隱藏所有編輯與發布按鈕</strong>（僅保留「全部展開／收合」）。</p>
         </div>
 
         <div class="publish-step">
-          <div class="publish-step-title">步驟 2：分享「客戶專屬唯讀網址」</div>
-          <p id="publishUrlHint" class="publish-step-desc">客戶開啟下方網址時，系統會自動鎖定為「客戶檢視模式」，隱藏所有編輯與發布按鈕。</p>
+          <div class="publish-step-title">步驟 2：給客戶的網址（打開即純淨唯讀，無編輯按鈕）</div>
+          <p id="publishUrlHint" class="publish-step-desc">客戶直接打開原本的網頁網址，就會自動進入「客戶檢視模式」。</p>
           <div class="share-url-row">
-            <input id="clientModeUrlInput" type="text" readonly="" class="field-input" aria-label="客戶專屬唯讀網址">
-            <button id="btnCopyClientUrl" type="button" class="btn btn-primary" style="flex-shrink: 0;">複製網址</button>
+            <input id="clientModeUrlInput" type="text" readonly="" class="field-input" aria-label="客戶檢視網址">
+            <button id="btnCopyClientUrl" type="button" class="btn btn-primary" style="flex-shrink: 0;">複製客戶網址</button>
+          </div>
+        </div>
+
+        <div class="publish-step">
+          <div class="publish-step-title">步驟 3：SA 專用編輯入口（加上 ?mode=edit）</div>
+          <p class="publish-step-desc">您自己之後若要透過線上網址繼續修改行程，請改用下方網址開啟編輯模式：</p>
+          <div class="share-url-row">
+            <input id="editModeUrlInput" type="text" readonly="" class="field-input" aria-label="SA 專用編輯網址">
+            <button id="btnCopyEditUrl" type="button" class="btn btn-secondary" style="flex-shrink: 0;">複製編輯網址</button>
           </div>
         </div>
       </div>
@@ -1166,7 +1175,8 @@
 
   <script id="initialRoadmapData" type="application/json">
 {
-  "publishedAt": "2026-12-09T01:25:38.417Z",
+  "publishedAt": "2026-12-09T01:33:00.704Z",
+  "defaultMode": "client",
   "plans": [
     {
       "id": "p1",
@@ -1298,6 +1308,7 @@
       function getFallbackDefaultData() {
         return {
           publishedAt: '',
+          defaultMode: '',
           plans: [
             {
               id: 'p1',
@@ -1428,6 +1439,7 @@
         });
         return {
           publishedAt: typeof raw.publishedAt === 'string' ? raw.publishedAt : '',
+          defaultMode: raw.defaultMode === 'client' ? 'client' : '',
           plans
         };
       }
@@ -2468,15 +2480,25 @@
         return false;
       }
 
-      function buildClientUrl() {
+      function buildCleanBaseUrl() {
         const url = new URL(location.href);
-        url.searchParams.set('mode', 'client');
+        url.searchParams.delete('mode');
+        url.searchParams.delete('view');
+        url.hash = '';
+        return url.toString();
+      }
+
+      function buildEditUrl() {
+        const url = new URL(location.href);
+        url.searchParams.delete('view');
+        url.searchParams.set('mode', 'edit');
         url.hash = '';
         return url.toString();
       }
 
       const publishDialog = document.getElementById('publishDialog');
       const clientModeUrlInput = document.getElementById('clientModeUrlInput');
+      const editModeUrlInput = document.getElementById('editModeUrlInput');
       const publishUrlHint = document.getElementById('publishUrlHint');
 
       document.getElementById('btnClosePublishDialog').addEventListener('click', () => publishDialog.close());
@@ -2486,7 +2508,14 @@
         const val = clientModeUrlInput.value;
         if (!val) return;
         const ok = await copyText(val);
-        if (ok) showToast('已複製客戶專屬唯讀網址');
+        if (ok) showToast('已複製客戶檢視網址');
+      });
+
+      document.getElementById('btnCopyEditUrl').addEventListener('click', async () => {
+        const val = editModeUrlInput.value;
+        if (!val) return;
+        const ok = await copyText(val);
+        if (ok) showToast('已複製 SA 專用編輯網址');
       });
 
       document.getElementById('btnResetToPublished').addEventListener('click', () => {
@@ -2515,6 +2544,7 @@
 
         const exportPayload = {
           publishedAt,
+          defaultMode: 'client',
           plans: state.plans
         };
 
@@ -2549,18 +2579,20 @@
         clone.querySelectorAll('dialog[open]').forEach(d => d.removeAttribute('open'));
 
         const cloneSwitch = clone.querySelector('#modeSwitchWrap');
-        if (cloneSwitch) cloneSwitch.classList.remove('hidden');
+        if (cloneSwitch) cloneSwitch.classList.add('hidden');
 
         const cloneBtnEdit = clone.querySelector('#btnEditMode');
-        if (cloneBtnEdit) cloneBtnEdit.classList.add('active');
+        if (cloneBtnEdit) cloneBtnEdit.classList.remove('active');
 
         const cloneBtnClient = clone.querySelector('#btnClientMode');
-        if (cloneBtnClient) cloneBtnClient.classList.remove('active');
+        if (cloneBtnClient) cloneBtnClient.classList.add('active');
 
         const cloneBadge = clone.querySelector('#modeBadge');
         if (cloneBadge) {
-          cloneBadge.textContent = 'SA 編輯模式';
-          cloneBadge.removeAttribute('style');
+          cloneBadge.textContent = '客戶檢視模式';
+          cloneBadge.style.background = 'rgba(5, 150, 105, 0.12)';
+          cloneBadge.style.color = 'var(--success)';
+          cloneBadge.style.border = '1px solid rgba(5, 150, 105, 0.28)';
         }
 
         const cloneVersionPill = clone.querySelector('#versionPill');
@@ -2569,7 +2601,7 @@
           cloneVersionPill.classList.add('hidden');
         }
 
-        clone.querySelectorAll('.edit-only').forEach(el => el.classList.remove('hidden'));
+        clone.querySelectorAll('.edit-only').forEach(el => el.classList.add('hidden'));
 
         const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
         const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -2582,12 +2614,12 @@
         link.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 
+        clientModeUrlInput.value = buildCleanBaseUrl();
+        editModeUrlInput.value = buildEditUrl();
         if (location.protocol === 'http:' || location.protocol === 'https:') {
-          clientModeUrlInput.value = buildClientUrl();
-          publishUrlHint.textContent = '客戶開啟下方網址時，系統會自動鎖定為「客戶檢視模式」，隱藏所有編輯與發布按鈕。';
+          publishUrlHint.textContent = '客戶直接打開原本的網頁網址，就會自動進入「客戶檢視模式」（不顯示編輯與發布按鈕）。';
         } else {
-          clientModeUrlInput.value = '?mode=client';
-          publishUrlHint.textContent = '您目前為本機開啟檔案，上傳至 GitHub Pages 後，請在網址後方加上 ?mode=client（例如 https://weder0809.github.io/-2027-/?mode=client）分享給客戶。';
+          publishUrlHint.textContent = '您目前為本機開啟檔案；上傳至 GitHub Pages 後，客戶直接開主網址即為純淨唯讀畫面，您自己編輯則在網址後方加上 ?mode=edit。';
         }
         publishDialog.showModal();
       }
@@ -2649,13 +2681,15 @@
       });
 
       async function initApp() {
+        const defaultData = getDefaultData();
         const searchParams = new URLSearchParams(location.search);
         const modeParam = (searchParams.get('mode') || searchParams.get('view') || '').toLowerCase();
         const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
         const hashParams = new URLSearchParams(rawHash);
         const hashData = hashParams.get('data');
 
-        isLockedClientView = modeParam === 'client';
+        isSnapshotMode = false;
+        snapshotCreatedAt = '';
 
         if (hashData) {
           try {
@@ -2663,6 +2697,7 @@
             state = decoded.state;
             isSnapshotMode = true;
             snapshotCreatedAt = decoded.createdAt;
+            isLockedClientView = modeParam !== 'edit';
             isClientMode = true;
             renderAll();
             return;
@@ -2671,12 +2706,18 @@
           }
         }
 
-        if (isLockedClientView) {
-          state = getDefaultData();
-          isClientMode = true;
-        } else {
-          state = loadLocalState();
+        if (modeParam === 'edit') {
+          isLockedClientView = false;
           isClientMode = false;
+          state = loadLocalState();
+        } else if (modeParam === 'client' || defaultData.defaultMode === 'client') {
+          isLockedClientView = true;
+          isClientMode = true;
+          state = defaultData;
+        } else {
+          isLockedClientView = false;
+          isClientMode = false;
+          state = loadLocalState();
         }
 
         renderAll();
